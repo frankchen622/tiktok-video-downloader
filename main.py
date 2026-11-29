@@ -830,3 +830,7 @@ async def blog_article_19():
 @app.get("/blog/is-it-legal-to-download-tiktok-videos-2026.html")
 async def blog_article_20():
     return FileResponse(os.path.join(frontend_path, "blog", "is-it-legal-to-download-tiktok-videos-2026.html"))
+
+@app.get("/blog/tiktok-download-telegram-bots-safety-2026.html")
+async def blog_article_21():
+    return FileResponse(os.path.join(frontend_path, "blog", "tiktok-download-telegram-bots-safety-2026.html"))
