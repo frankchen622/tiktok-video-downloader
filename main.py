@@ -842,3 +842,7 @@ async def blog_article_22():
 @app.get("/blog/why-tiktok-wont-download-in-some-countries-2026.html")
 async def blog_article_23():
     return FileResponse(os.path.join(frontend_path, "blog", "why-tiktok-wont-download-in-some-countries-2026.html"))
+
+@app.get("/blog/tiktok-profile-view-history-explained-2026.html")
+async def blog_article_24():
+    return FileResponse(os.path.join(frontend_path, "blog", "tiktok-profile-view-history-explained-2026.html"))
