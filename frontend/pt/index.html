@@ -67,13 +67,6 @@
       "@type": "Organization",
       "name": "DLTK.io"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1250",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "featureList": [
       "Baixar vídeos do TikTok sem marca d'água",
       "Converter TikTok para áudio MP3",
@@ -86,86 +79,6 @@
   }
   </script>
 
-  <!-- FAQ Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "O DLTK é grátis?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sim, o DLTK é totalmente grátis. Você pode baixar vídeos do TikTok sem marca d'água sem cadastro, sem plano premium e sem limite de quantidade de vídeos. É um baixador de vídeos do TikTok 100% gratuito."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Como posso baixar vídeos do TikTok sem marca d'água?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Usar nosso baixador de vídeos do TikTok é simples: copie o link do vídeo do TikTok, cole no campo de entrada do DLTK e clique em Baixar. Nosso baixador remove automaticamente a marca d'água e permite que você salve vídeos do TikTok em qualidade HD. O processo inteiro leva menos de 10 segundos."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Preciso instalar um aplicativo para baixar vídeos do TikTok?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Não. O DLTK é um baixador de vídeos do TikTok online que funciona inteiramente no seu navegador. Você não precisa baixar nenhum aplicativo ou programa. Basta acessar nosso site para baixar vídeos do TikTok na hora."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Em que qualidade posso baixar vídeos do TikTok?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Nosso baixador permite que você baixe vídeos do TikTok em várias opções de qualidade: HD (720p), Full HD (1080p) e 4K, quando disponível. Nosso baixador de vídeos do TikTok preserva a qualidade original do vídeo, para que você tenha os melhores downloads possíveis."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "É legal baixar vídeos do TikTok?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Baixar vídeos do TikTok para uso pessoal geralmente é aceitável. No entanto, nunca redistribua nem use conteúdo baixado para fins comerciais sem a permissão do criador. Sempre respeite os direitos autorais e dê crédito aos criadores originais."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- HowTo Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Como Baixar Vídeos do TikTok Sem Marca d'Água",
-    "description": "Guia passo a passo para baixar vídeos do TikTok sem marca d'água usando o DLTK",
-    "totalTime": "PT1M",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "Copiar o Link do Vídeo do TikTok",
-        "text": "Abra o TikTok, encontre o vídeo que deseja salvar, toque em Compartilhar e selecione 'Copiar link'",
-        "position": 1
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Colar o Link no DLTK",
-        "text": "Volte ao DLTK.io e cole o link copiado do TikTok no campo de entrada acima",
-        "position": 2
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Baixar o Vídeo do TikTok",
-        "text": "Clique no botão Baixar e escolha a qualidade de sua preferência (HD, Full HD ou MP4)",
-        "position": 3
-      }
-    ]
-  }
-  </script>
   
   <!-- i18n & Language Switcher -->
   <link rel="stylesheet" href="/static/lang-switcher.css" />
@@ -268,7 +181,7 @@
           <div class="result-card" id="resultCard" hidden aria-live="polite">
             <div class="result-preview">
               <div class="result-thumb-wrap">
-                <img id="resultThumb" src="" alt="Prévia da miniatura do vídeo do TikTok" loading="lazy" />
+                <img id="resultThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="180" height="240" alt="Prévia da miniatura do vídeo do TikTok" loading="lazy" />
                 <div class="result-play" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
                     <circle cx="14" cy="14" r="14" fill="rgba(0,0,0,.55)"/>
@@ -289,7 +202,7 @@
           </div>
 
           <!-- Error state -->
-          <p class="inline-error" id="errorCard" hidden role="alert" aria-live="assertive" id="errorMessage"></p>
+          <p class="inline-error" id="errorCard" hidden role="alert" aria-live="assertive"></p>
 
         </div><!-- /hero-card -->
       </div>
@@ -383,14 +296,6 @@
             </div>
           </li>
           
-          <!-- Feature 3: TikTok a MP3 -->
-          <li class="feature-row">
-            <div class="feature-image-container">
-              <picture>
-      <source srcset="/static/images/feature-mp3.webp" type="image/webp">
-      <img src="/static/images/feature-mp3.jpg" alt="Conversor de TikTok para MP3" loading="lazy" width="1168" height="784">
-    </picture>
-            </div>
           <!-- Feature 3: TikTok a MP3 -->
           <li class="feature-row">
             <div class="feature-image-container">
@@ -687,7 +592,7 @@
     
     <div class="container footer-bottom">
       <p>DLTK.io — Baixador Gratuito de Vídeos do TikTok Sem Marca d'Água</p>
-      <p class="footer-note">Não temos qualquer vínculo com o TikTok ou a ByteDance. © 2024 DLTK.io. Todos os direitos pertencem aos seus respectivos proprietários.</p>
+      <p class="footer-note">Não temos qualquer vínculo com o TikTok ou a ByteDance. © 2026 DLTK.io. Todos os direitos pertencem aos seus respectivos proprietários.</p>
     </div>
   </footer>
 

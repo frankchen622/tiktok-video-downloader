@@ -27,42 +27,85 @@ User-agent: BingPreview
 Allow: /
 
 # === AI Model Crawlers ===
-# OpenAI (ChatGPT, GPT-4)
+# OpenAI (ChatGPT, GPT-4, Search)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /download
 Crawl-delay: 0
 
-# Google Bard / Gemini
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /download
+
+# Google Gemini
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /download
 Crawl-delay: 0
 
 # Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /download
+
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /download
 Crawl-delay: 0
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /api/
+Disallow: /download
 Crawl-delay: 0
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /download
 
 # Meta AI
 User-agent: FacebookBot
 Allow: /
+Disallow: /api/
+Disallow: /download
 
 # Perplexity AI
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /download
 Crawl-delay: 0
 
 # Common Crawl (used by many AI models)
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+Disallow: /download
 Crawl-delay: 1
 
 # Cohere AI
 User-agent: cohere-ai
 Allow: /
+Disallow: /api/
+Disallow: /download
+
+# ByteDance & Amazon
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /download
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /download
 
 # === Other Major Search Engines ===
 User-agent: Yandex

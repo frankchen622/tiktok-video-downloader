@@ -66,13 +66,6 @@
       "@type": "Organization",
       "name": "DLTK.io"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1250",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "featureList": [
       "下载无水印TikTok视频",
       "TikTok转MP3音频",
@@ -85,86 +78,6 @@
   }
   </script>
 
-  <!-- FAQ Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "DLTK是免费的吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "是的，DLTK完全免费。你可以无限制下载无水印TikTok视频，无需注册，没有高级版付费，是100%免费的TikTok视频下载器。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "如何下载无水印TikTok视频？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "使用我们的TikTok视频下载器很简单：复制TikTok视频链接，粘贴到DLTK输入框，点击下载即可。我们的TikTok视频下载器会自动去除水印，让你保存高清画质的TikTok视频，整个过程不到10秒。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "需要下载APP吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "不需要。DLTK是网页版TikTok视频下载器，完全在浏览器中运行，无需下载任何应用程序或软件，直接访问我们的网站即可立即下载TikTok视频。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "可以下载什么画质？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "你可以下载多种画质的TikTok视频：HD (720p)、Full HD (1080p)，以及4K（如果可用）。我们的TikTok视频下载器保留原始视频画质，让你获得最佳下载体验。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "下载TikTok视频合法吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "下载TikTok视频用于个人用途通常是可以的。但是，未经创作者许可，切勿重新分发或商业使用下载的内容。始终尊重版权，给予原创作者应有的署名。"
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- HowTo Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "如何下载TikTok无水印视频",
-    "description": "使用DLTK下载无水印TikTok视频的分步指南",
-    "totalTime": "PT1M",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "复制TikTok视频链接",
-        "text": "打开TikTok，找到你想保存的视频，点击分享，然后选择“复制链接”",
-        "position": 1
-      },
-      {
-        "@type": "HowToStep",
-        "name": "粘贴链接到DLTK",
-        "text": "回到DLTK.io，将复制的TikTok链接粘贴到上方输入框",
-        "position": 2
-      },
-      {
-        "@type": "HowToStep",
-        "name": "下载TikTok视频",
-        "text": "点击下载按钮，选择你喜欢的画质（HD、Full HD或MP4）",
-        "position": 3
-      }
-    ]
-  }
-  </script>
   
   <!-- i18n & Language Switcher -->
   <link rel="stylesheet" href="/static/lang-switcher.css" />
@@ -267,7 +180,7 @@
           <div class="result-card" id="resultCard" hidden aria-live="polite">
             <div class="result-preview">
               <div class="result-thumb-wrap">
-                <img id="resultThumb" src="" alt="TikTok视频封面预览" loading="lazy" />
+                <img id="resultThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="180" height="240" alt="TikTok视频封面预览" loading="lazy" />
                 <div class="result-play" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
                     <circle cx="14" cy="14" r="14" fill="rgba(0,0,0,.55)"/>
@@ -288,7 +201,7 @@
           </div>
 
           <!-- Error state -->
-          <p class="inline-error" id="errorCard" hidden role="alert" aria-live="assertive" id="errorMessage"></p>
+          <p class="inline-error" id="errorCard" hidden role="alert" aria-live="assertive"></p>
 
         </div><!-- /hero-card -->
       </div>
@@ -382,14 +295,6 @@
             </div>
           </li>
           
-          <!-- Feature 3: TikTok转MP3 -->
-          <li class="feature-row">
-            <div class="feature-image-container">
-              <picture>
-      <source srcset="/static/images/feature-mp3.webp" type="image/webp">
-      <img src="/static/images/feature-mp3.jpg" alt="TikTok转MP3转换器" loading="lazy" width="1168" height="784">
-    </picture>
-            </div>
           <!-- Feature 3: TikTok转MP3 -->
           <li class="feature-row">
             <div class="feature-image-container">
@@ -686,7 +591,7 @@
     
     <div class="container footer-bottom">
       <p>DLTK.io — 免费TikTok视频下载器 - 无水印下载</p>
-      <p class="footer-note">本站与TikTok及ByteDance（字节跳动）无任何关联。© 2024 DLTK.io。所有权利归其各自所有者所有。</p>
+      <p class="footer-note">本站与TikTok及ByteDance（字节跳动）无任何关联。© 2026 DLTK.io。所有权利归其各自所有者所有。</p>
     </div>
   </footer>
 

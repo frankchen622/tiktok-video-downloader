@@ -3,6 +3,7 @@ import asyncio
 import logging
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel
@@ -30,6 +31,25 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 CANONICAL_HOST = "dltk.io"
 PUBLIC_HOSTS = {"dltk.io", "www.dltk.io"}
 HSTS_VALUE = b"max-age=31536000; includeSubDomains"
+CSP_VALUE = (
+    b"default-src 'self'; "
+    b"script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; "
+    b"style-src 'self' 'unsafe-inline'; "
+    b"img-src 'self' data: https:; "
+    b"font-src 'self' data:; "
+    b"connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; "
+    b"frame-ancestors 'self'; "
+    b"base-uri 'self'; "
+    b"object-src 'none'"
+)
+SECURITY_HEADERS = [
+    (b"x-content-type-options", b"nosniff"),
+    (b"x-frame-options", b"SAMEORIGIN"),
+    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+    (b"permissions-policy", b"camera=(), microphone=(), geolocation=()"),
+    (b"content-security-policy", CSP_VALUE),
+]
+LONG_CACHE_EXTS = (".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff2")
 
 
 def _header(scope, name: bytes) -> str:
@@ -95,12 +115,24 @@ class CanonicalHTTPSMiddleware:
         async def send_wrapper(message):
             if message["type"] == "http.response.start":
                 headers = []
+                existing_keys = set()
                 for key, value in message.get("headers") or []:
-                    if key.lower() == b"location" and value.lower().startswith(b"http://"):
+                    lower_key = key.lower()
+                    if lower_key == b"location" and value.lower().startswith(b"http://"):
                         value = b"https://" + value[7:]
                     headers.append((key, value))
+                    existing_keys.add(lower_key)
                 if proto == "https" or host in PUBLIC_HOSTS:
-                    headers.append((b"strict-transport-security", HSTS_VALUE))
+                    if b"strict-transport-security" not in existing_keys:
+                        headers.append((b"strict-transport-security", HSTS_VALUE))
+                for sec_key, sec_val in SECURITY_HEADERS:
+                    if sec_key not in existing_keys:
+                        headers.append((sec_key, sec_val))
+                if path.startswith("/static/") and b"cache-control" not in existing_keys:
+                    if path.startswith("/static/images/") or path.lower().endswith(LONG_CACHE_EXTS):
+                        headers.append((b"cache-control", b"public, max-age=604800"))
+                    else:
+                        headers.append((b"cache-control", b"public, max-age=86400"))
                 message = {**message, "headers": headers}
             elif method == "HEAD" and message["type"] == "http.response.body":
                 if message.get("more_body"):
@@ -123,6 +155,8 @@ app.add_middleware(
     allow_headers=["*"],
     allow_credentials=True,
 )
+# Compress text/HTML/CSS/JS/XML/JSON responses (>500B)
+app.add_middleware(GZipMiddleware, minimum_size=500)
 # Outermost: last added runs first.
 app.add_middleware(CanonicalHTTPSMiddleware)
 
@@ -156,6 +190,11 @@ async def health_check():
 @app.get("/robots.txt")
 async def serve_robots():
     return FileResponse(os.path.join(frontend_path, "robots.txt"), media_type="text/plain")
+
+
+@app.get("/llms.txt")
+async def serve_llms_txt():
+    return FileResponse(os.path.join(frontend_path, "llms.txt"), media_type="text/plain; charset=utf-8")
 
 
 @app.get("/sitemap.xml")

@@ -1,0 +1,31 @@
+# DLTK.io
+
+> Free, browser-based TikTok video, audio, thumbnail, and story downloader. No app installation or registration required.
+
+DLTK.io provides web tools and how-to guides for saving publicly available TikTok videos in MP4 format without watermarks, extracting MP3 audio tracks, downloading full-resolution cover thumbnails, and saving TikTok stories across desktop and mobile browsers.
+
+## Core Tools (English)
+- [TikTok Video Downloader](https://dltk.io/): Save public TikTok videos as MP4 without watermarks.
+- [TikTok to MP3 Converter](https://dltk.io/mp3): Extract audio tracks from TikTok videos as MP3 files.
+- [TikTok Thumbnail Downloader](https://dltk.io/thumbnail): Download cover images from TikTok posts.
+- [TikTok Story Downloader](https://dltk.io/story): Save public TikTok stories in your browser.
+
+## Multilingual Versions
+- [简体中文 (Chinese)](https://dltk.io/zh): 视频、音频 (`/zh/yinpin`)、封面 (`/zh/fengmian`)、快拍 (`/zh/kuaipai`)
+- [Español (Spanish)](https://dltk.io/es): Video, MP3 (`/es/mp3`), Thumbnail (`/es/thumbnail`), Story (`/es/story`)
+- [Português (Portuguese)](https://dltk.io/pt): Video, MP3 (`/pt/mp3`), Thumbnail (`/pt/thumbnail`), Story (`/pt/story`)
+- [Français (French)](https://dltk.io/fr): Video, MP3 (`/fr/mp3`), Thumbnail (`/fr/thumbnail`), Story (`/fr/story`)
+- [Deutsch (German)](https://dltk.io/de): Video, MP3 (`/de/mp3`), Thumbnail (`/de/thumbnail`), Story (`/de/story`)
+
+## Guides & Documentation
+- [DLTK Blog](https://dltk.io/blog/): Tutorials, format guides, privacy/safety explainers, and troubleshooting articles.
+- [Sitemap](https://dltk.io/sitemap.xml): Complete index of public pages and guides.
+
+## Publisher & Policies
+- [About DLTK](https://dltk.io/pages/about.html)
+- [Contact](https://dltk.io/pages/contact.html) (`info@dltk.io`)
+- [Privacy Policy](https://dltk.io/pages/privacy.html)
+- [Terms of Service](https://dltk.io/pages/terms.html)
+- [DMCA & Copyright](https://dltk.io/pages/dmca.html)
+
+Note: DLTK.io is an independent website and is not affiliated with TikTok or ByteDance. Users are responsible for respecting copyright and creator rights.
