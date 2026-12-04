@@ -850,3 +850,7 @@ async def blog_article_24():
 @app.get("/blog/how-to-make-tiktok-sound-ringtone-2026.html")
 async def blog_article_25():
     return FileResponse(os.path.join(frontend_path, "blog", "how-to-make-tiktok-sound-ringtone-2026.html"))
+
+@app.get("/blog/how-to-download-tiktok-thumbnail-cover-2026.html")
+async def blog_article_26():
+    return FileResponse(os.path.join(frontend_path, "blog", "how-to-download-tiktok-thumbnail-cover-2026.html"))
